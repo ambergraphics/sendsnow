@@ -1,4 +1,5 @@
 import AppKit
+import SpriteKit
 
 extension SnowLab {
   @MainActor
@@ -50,6 +51,66 @@ extension SnowLab {
             "The live overlay does not pass clicks through")
     require(displays.values.allSatisfy { !$0.grip.isVisible && !$0.overlay.scene.ball.visible },
             "The lab still presents a permanent corner snowball")
+    let stackScene = original.scene
+    let originalProfile = initialBank.heights
+    guard let scoopPanel = stackScene.scoopPanel, let scoop = scoopPanel.contentView as? BallGrip
+    else { fail("The live window has no snow input panel") }
+    initialBank.heights = originalProfile.map { _ in 5 }
+    func scoopEvent(_ type: NSEvent.EventType, at p: CGPoint, time: Double) {
+      let location = scoopPanel.convertPoint(fromScreen: CGPoint(
+        x: p.x + stackScene.origin.x, y: p.y + stackScene.origin.y))
+      guard let event = NSEvent.mouseEvent(with: type, location: location, modifierFlags: [],
+        timestamp: time, windowNumber: scoopPanel.windowNumber, context: nil,
+        eventNumber: 0, clickCount: 1, pressure: 1) else { fail("Could not construct a snow gesture") }
+      switch type {
+      case .leftMouseDown: scoop.mouseDown(with: event)
+      case .leftMouseDragged: scoop.mouseDragged(with: event)
+      case .leftMouseUp: scoop.mouseUp(with: event)
+      default: fail("Unexpected snow gesture")
+      }
+    }
+    let stackX = initialBank.edge.minX + initialBank.edge.width * 0.24
+    let rollY = initialBank.edge.minY + 4
+    var parked = [CGPoint]()
+    for (index, fraction) in [0.24, 0.55, 0.86].enumerated() {
+      let end = CGPoint(x: initialBank.edge.minX + initialBank.edge.width * fraction, y: rollY)
+      let start = CGPoint(x: end.x - 42, y: rollY)
+      let time = 30 + Double(index)
+      require(stackScene.updateScoop(at: start, dragging: false), "The live roof could not start a roll")
+      scoopEvent(.leftMouseDown, at: start, time: time)
+      scoopEvent(.leftMouseDragged, at: end, time: time + 0.15)
+      scoopEvent(.leftMouseUp, at: end, time: time + 0.16)
+      require(stackScene.ball.phase == .parked, "A rolled ball did not stay on the live window")
+      parked.append(stackScene.ball.body.position)
+    }
+    require(parked.allSatisfy { stackScene.ball.packedBall(at: $0) != nil },
+            "The live roof did not retain all three rolled balls")
+    let bottomRadius = stackScene.ball.packedBall(at: parked[0])!.radius
+    var topY = parked[0].y + bottomRadius
+    for index in 1...2 {
+      let time = 34 + Double(index)
+      let start = parked[index]
+      require(stackScene.updateScoop(at: start, dragging: false), "Could not reach a parked live ball")
+      scoopEvent(.leftMouseDown, at: start, time: time)
+      require(stackScene.ball.phase == .held, "Could not lift a parked live ball")
+      let drop = CGPoint(x: stackX + 5, y: topY + stackScene.ball.radius + 8)
+      scoopEvent(.leftMouseDragged, at: CGPoint(x: start.x, y: drop.y + 40), time: time + 0.16)
+      scoopEvent(.leftMouseDragged, at: CGPoint(x: drop.x, y: drop.y + 26), time: time + 0.33)
+      scoopEvent(.leftMouseUp, at: drop, time: time + 0.415)
+      require(stackScene.extras.stackHeight(near: stackX, on: initialBank) == index + 1,
+              "Lowering a ball did not add tier \(index + 1) on the live window")
+      guard let figure = stackScene.children.first(where: { $0.name == "snowman" }),
+            let head = figure.childNode(withName: "head") as? SKSpriteNode
+      else { fail("The live stack did not draw its upper tier") }
+      topY = figure.position.y + head.position.y + head.size.height / 3.6
+    }
+    stackScene.clearSnow()
+    initialBank.heights = originalProfile
+    initialBank.redraw()
+    scoopPanel.orderOut(nil)
+    fixture.makeKeyAndOrderFront(nil)
+    print("PASS: rolled three balls on a live AppKit window, lifted two, and placed them directly on the first")
+
     let before = displays.mapValues { $0.overlay.scene }
     let toggle = NSMenuItem()
     toggleEconomy(toggle)

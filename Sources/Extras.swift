@@ -187,16 +187,18 @@ final class WinterExtras {
   }
 
   func stackPackedBall(at point: CGPoint, radius: CGFloat, snowArea: CGFloat,
-                       canStart: Bool, in scene: Snow) -> Bool {
-    let nearby = figures.filter {
-      !$0.node.isHidden && !$0.falling && $0.anchor != 0 && $0.anchor != UInt32.max
-        && overlaps($0, point, radius + 5) && support(for: $0, in: scene) != nil
+                       canStart: Bool, allowSideContact: Bool, in scene: Snow) -> Bool {
+    let nearby = figures.filter { figure in
+      guard !figure.node.isHidden, !figure.falling, figure.radii.count < 3,
+            figure.anchor != 0, figure.anchor != UInt32.max,
+            let topRadius = figure.radii.last, support(for: figure, in: scene) != nil else { return false }
+      let center = CGPoint(x: figure.node.position.x, y: figure.node.position.y
+        + figure.radii.dropLast().reduce(0, +) * 1.64 + topRadius * 0.86)
+      return Self.canLowerBall(at: point, radius: radius, onto: center, radius: topRadius)
+        || (allowSideContact && overlaps(figure, point, radius + 5))
     }.min { abs($0.node.position.x - point.x) < abs($1.node.position.x - point.x) }
     if let nearby {
-      guard nearby.radii.count < 3, let previous = nearby.radii.last else { return false }
-      nearby.packedSnow[nearby.radii.count] = snowArea
-      nearby.radii.append(min(previous * 0.82, radius))
-      nearby.draw()
+      addPackedTier(radius: radius, snowArea: snowArea, to: nearby)
       return true
     }
     guard canStart, let roof = scene.banks.filter({
@@ -207,6 +209,27 @@ final class WinterExtras {
     let base = addSnowball(at: CGPoint(x: point.x, y: y), radius: radius, on: roof, in: scene)
     base.packedSnow[0] = snowArea
     return true
+  }
+
+  static func canLowerBall(at point: CGPoint, radius: CGFloat,
+                           onto center: CGPoint, radius below: CGFloat) -> Bool {
+    let gap = point.y - radius - (center.y + below)
+    return point.y >= center.y && gap <= 17
+      && abs(point.x - center.x) <= max(15, min(radius, below) * 0.7 + 7)
+  }
+
+  func joinPackedBalls(baseAt point: CGPoint, baseRadius: CGFloat, baseArea: CGFloat,
+                       upperRadius: CGFloat, upperArea: CGFloat, on roof: Bank, in scene: Snow) {
+    let y = roof.edge.minY + roof.surfaceHeight(roof.index(point.x)) * 0.7
+    let base = addSnowball(at: CGPoint(x: point.x, y: y), radius: baseRadius, on: roof, in: scene)
+    base.packedSnow[0] = baseArea
+    addPackedTier(radius: upperRadius, snowArea: upperArea, to: base)
+  }
+
+  private func addPackedTier(radius: CGFloat, snowArea: CGFloat, to figure: Figure) {
+    figure.packedSnow[figure.radii.count] = snowArea
+    figure.radii.append(min((figure.radii.last ?? figure.base) * 0.82, radius))
+    figure.draw()
   }
 
   @discardableResult

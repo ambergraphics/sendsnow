@@ -136,6 +136,23 @@ final class Snowball {
     storedBalls.removeAll()
   }
 
+  private func joinParkedBall(in scene: Snow) -> Bool {
+    let center = body.position
+    let parked = storedBalls.filter { ball in
+      guard ball.phase == .parked, ball.gatheredSnowArea > 0, let roof = ball.supportBank,
+            roof.id != 0, roof.id != UInt32.max, scene.banks.contains(where: { $0 === roof })
+      else { return false }
+      return WinterExtras.canLowerBall(at: center, radius: radius, onto: ball.body.position, radius: ball.radius)
+    }.min { abs($0.body.position.x - center.x) < abs($1.body.position.x - center.x) }
+    guard let parked, let roof = parked.supportBank else { return false }
+    scene.extras.joinPackedBalls(baseAt: parked.body.position, baseRadius: parked.radius,
+                                baseArea: parked.gatheredSnowArea, upperRadius: radius,
+                                upperArea: gatheredSnowArea, on: roof, in: scene)
+    storedBalls.removeAll { $0 === parked }
+    parked.body.removeFromParent()
+    return true
+  }
+
   func grabPacked(_ p: CGPoint, at time: Double, grip: BallGrip) {
     guard containsPacked(p) else { return }
     parkedRadius = radius
@@ -490,11 +507,13 @@ final class Snowball {
         return clearance >= -15 && clearance <= 12
       } == true
     let placing = hypot(v.dx, v.dy) < 235 || onSnow
-    if stacksPackedBalls && handlingPackedSnow, gatheredSnowArea > 0, placing {
+    let lowering = liftedPacked && v.dy < 0 && v.dy > -650 && abs(v.dx) < 235
+    if stacksPackedBalls && handlingPackedSnow, gatheredSnowArea > 0, placing || lowering {
       let tap = liftedPacked && heldDuration < 0.25
         && hypot(body.position.x - startPoint.x, body.position.y - startPoint.y) < 5
-      if scene.extras.stackPackedBall(at: body.position, radius: radius, snowArea: gatheredSnowArea,
-                                     canStart: tap, in: scene) {
+      if (liftedPacked && joinParkedBall(in: scene))
+        || scene.extras.stackPackedBall(at: body.position, radius: radius, snowArea: gatheredSnowArea,
+                                       canStart: tap, allowSideContact: placing, in: scene) {
         removed.removeAll()
         reset()
         return

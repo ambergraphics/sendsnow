@@ -206,21 +206,26 @@ func checkBallGestures() {
   grip.mouseUp(with: event(.leftMouseUp, movedPoint, at: 22.5))
   let movedParked = scene.ball.body.position
   precondition(movedParked.x == movedPoint.x && scene.ball.packedBall(at: secondParked) != nil)
-  pickUpBall(at: movedParked, time: 23)
-  grip.mouseUp(with: event(.leftMouseUp, movedParked, at: 23.08))
-  precondition(scene.extras.stackHeight(near: movedPoint.x, on: bank) == 1)
-
+  let baseRadius = scene.ball.radius
   pickUpBall(at: secondParked, time: 24)
-  grip.mouseDragged(with: event(.leftMouseDragged, movedPoint, at: 24.35))
-  grip.mouseUp(with: event(.leftMouseUp, movedPoint, at: 24.5))
-  precondition(scene.extras.stackHeight(near: movedPoint.x, on: bank) == 2)
+  let torsoPlacement = CGPoint(x: movedParked.x + 5, y: movedParked.y + baseRadius + scene.ball.radius + 8)
+  let torsoApproach = CGPoint(x: torsoPlacement.x, y: torsoPlacement.y + 28)
+  grip.mouseDragged(with: event(.leftMouseDragged, torsoApproach, at: 24.35))
+  grip.mouseUp(with: event(.leftMouseUp, torsoPlacement, at: 24.435))
+  precondition(scene.extras.stackHeight(near: movedPoint.x, on: bank) == 2,
+               "Lowering a carried ball onto an untouched parked ball did not make a two-tier snowman")
   rollBall(from: 385, to: 320, at: 25)
   let thirdParked = scene.ball.body.position
   precondition(scene.ball.packedBall(at: thirdParked) != nil)
-  let topPlacement = CGPoint(x: movedPoint.x, y: movedPoint.y + 25)
   pickUpBall(at: thirdParked, time: 26)
-  grip.mouseDragged(with: event(.leftMouseDragged, topPlacement, at: 26.35))
-  grip.mouseUp(with: event(.leftMouseUp, topPlacement, at: 26.5))
+  let twoTiers = scene.children.first { $0.name == "snowman" }!
+  let top = twoTiers.childNode(withName: "head") as! SKSpriteNode
+  let topPlacement = CGPoint(x: movedPoint.x - 6,
+                             y: twoTiers.position.y + top.position.y + top.size.height / 3.6
+                               + scene.ball.radius + 8)
+  let topApproach = CGPoint(x: topPlacement.x, y: topPlacement.y + 25)
+  grip.mouseDragged(with: event(.leftMouseDragged, topApproach, at: 26.35))
+  grip.mouseUp(with: event(.leftMouseUp, topPlacement, at: 26.435))
   precondition(scene.extras.stackHeight(near: movedPoint.x, on: bank) == 3)
   let rebuilt = scene.children.first { $0.name == "snowman" }!
   let rebuiltHead = rebuilt.childNode(withName: "head")!
