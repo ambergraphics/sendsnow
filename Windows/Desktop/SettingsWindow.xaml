@@ -1,0 +1,144 @@
+<Window x:Class="SendSnow.Desktop.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="clr-namespace:SendSnow.Desktop.Ui"
+        Title="SendSnow Settings" Icon="/Assets/SendSnow.ico"
+        Width="500" Height="432" MinWidth="310" MinHeight="232"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False" ResizeMode="CanResize"
+        Background="#28172D" Foreground="White" FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="15"
+        TextOptions.TextFormattingMode="Display" UseLayoutRounding="True" PreviewKeyDown="OnShortcut">
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Ui/SnowStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <Style x:Key="SettingsSection" TargetType="TabItem">
+                <Setter Property="Foreground" Value="White"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="FontSize" Value="14"/>
+                <Setter Property="FocusVisualStyle" Value="{StaticResource KeyFocus}"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="Margin" Value="2"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="TabItem">
+                            <Border x:Name="Segment" MinHeight="36" Padding="14,6" CornerRadius="21"
+                                    Background="Transparent" BorderBrush="Transparent" BorderThickness="1">
+                                <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"
+                                                  ContentSource="Header" RecognizesAccessKey="True"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Segment" Property="Background" Value="#2CFFFFFF"/>
+                                </Trigger>
+                                <Trigger Property="IsSelected" Value="True">
+                                    <Setter TargetName="Segment" Property="Background" Value="#44F9DDE5"/>
+                                    <Setter TargetName="Segment" Property="BorderBrush" Value="{StaticResource GlassEdge}"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="BuildValue" TargetType="TextBox">
+                <Setter Property="IsReadOnly" Value="True"/>
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="BorderThickness" Value="0"/>
+                <Setter Property="Foreground" Value="{StaticResource Cream}"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="Padding" Value="0"/>
+                <Setter Property="Margin" Value="0,3,0,0"/>
+                <Setter Property="FocusVisualStyle" Value="{StaticResource KeyFocus}"/>
+            </Style>
+        </ResourceDictionary>
+    </Window.Resources>
+    <Grid ClipToBounds="True">
+        <ui:DuskBackdrop IsHitTestVisible="False"/>
+        <DockPanel Margin="22,16,22,10">
+            <TextBlock DockPanel.Dock="Top" Style="{StaticResource Title}" Text="Settings" Margin="0,0,0,12"/>
+            <TabControl x:Name="Sections" KeyboardNavigation.TabNavigation="Local">
+                <TabControl.Template>
+                    <ControlTemplate TargetType="TabControl">
+                        <DockPanel KeyboardNavigation.TabNavigation="Local">
+                            <Border DockPanel.Dock="Top" Style="{StaticResource Card}" Padding="3" CornerRadius="24"
+                                    HorizontalAlignment="Left" Margin="0,0,0,12">
+                                <TabPanel IsItemsHost="True" KeyboardNavigation.TabIndex="0"
+                                          KeyboardNavigation.DirectionalNavigation="Cycle"/>
+                            </Border>
+                            <ScrollViewer Focusable="False" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                                          KeyboardNavigation.TabIndex="1">
+                                <ContentPresenter x:Name="PART_SelectedContentHost" ContentSource="SelectedContent"
+                                                  Margin="1,3,7,5"/>
+                            </ScrollViewer>
+                        </DockPanel>
+                    </ControlTemplate>
+                </TabControl.Template>
+                <TabItem x:Name="DesktopTab" Header="Desktop" Style="{StaticResource SettingsSection}">
+                    <Border Style="{StaticResource Card}" Padding="14,10">
+                        <StackPanel>
+                            <CheckBox Style="{StaticResource Switch}" Content="Snowfall" IsChecked="{Binding Snowfall}" FontWeight="SemiBold"/>
+                            <TextBlock Text="{Binding SnowfallStatus}" Style="{StaticResource Caption}" Margin="0,3,0,0"/>
+                            <Border Height="1" Background="#38FFFFFF" Margin="0,11,0,7"/>
+                            <CheckBox Style="{StaticResource Switch}" Content="Snow over apps" IsChecked="{Binding SnowOverApps}" FontWeight="SemiBold"/>
+                            <TextBlock Style="{StaticResource Caption}" Margin="0,3,0,0"
+                                       Text="When off, snow appears while the Windows desktop has focus."/>
+                            <Border Height="1" Background="#38FFFFFF" Margin="0,11,0,7"/>
+                            <CheckBox Style="{StaticResource Switch}" Content="Show Maple on desktop"
+                                      IsChecked="{Binding MapleVisible}" FontWeight="SemiBold"/>
+                            <TextBlock Style="{StaticResource Caption}" Margin="0,3,0,0"
+                                       Text="Maple visits when the desktop has focus on your main display."/>
+                        </StackPanel>
+                    </Border>
+                </TabItem>
+                <TabItem Header="Motion" Style="{StaticResource SettingsSection}">
+                    <Border Style="{StaticResource Card}" Padding="14,10">
+                        <StackPanel>
+                            <CheckBox Style="{StaticResource Switch}" Content="Use less power" IsChecked="{Binding UseLowPowerSnow}" FontWeight="SemiBold"/>
+                            <TextBlock Style="{StaticResource Caption}" Margin="0,3,0,0"
+                                       Text="Limits snowfall to 12 frames per second."/>
+                            <Border Height="1" Background="#38FFFFFF" Margin="0,11,0,11"/>
+                            <TextBlock FontWeight="SemiBold" Text="Windows animation effects"/>
+                            <TextBlock Margin="0,5,0,0" Tag="{DynamicResource {x:Static SystemParameters.ClientAreaAnimationKey}}">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock" BasedOn="{StaticResource Caption}">
+                                        <Setter Property="Text" Value="On. Turn off Animation effects in Windows accessibility settings to reduce movement."/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="False">
+                                                <Setter Property="Text" Value="Off. Snowfall and decorative motion are paused."/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </StackPanel>
+                    </Border>
+                </TabItem>
+                <TabItem Header="About" Style="{StaticResource SettingsSection}">
+                    <Border Style="{StaticResource Card}" Padding="14,13">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <Image Source="/Assets/SendSnow.png" Width="42" Height="42"/>
+                                <TextBlock Text="SendSnow" FontSize="21" FontWeight="SemiBold" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                            </StackPanel>
+                            <Border Height="1" Background="#38FFFFFF" Margin="0,12,0,10"/>
+                            <WrapPanel>
+                                <StackPanel Margin="0,0,24,8">
+                                    <TextBlock Style="{StaticResource Caption}" Text="Version"/>
+                                    <TextBox x:Name="VersionValue" Style="{StaticResource BuildValue}" AutomationProperties.Name="Version"/>
+                                </StackPanel>
+                                <StackPanel Margin="0,0,24,8">
+                                    <TextBlock Style="{StaticResource Caption}" Text="Build"/>
+                                    <TextBox x:Name="BuildValue" Style="{StaticResource BuildValue}" AutomationProperties.Name="Build"/>
+                                </StackPanel>
+                                <StackPanel Margin="0,0,0,8">
+                                    <TextBlock Style="{StaticResource Caption}" Text="Architecture"/>
+                                    <TextBox x:Name="ArchitectureValue" Style="{StaticResource BuildValue}" AutomationProperties.Name="Architecture"/>
+                                </StackPanel>
+                            </WrapPanel>
+                        </StackPanel>
+                    </Border>
+                </TabItem>
+            </TabControl>
+        </DockPanel>
+    </Grid>
+</Window>

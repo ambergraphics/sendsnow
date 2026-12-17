@@ -1,0 +1,225 @@
+.laptops {
+  --frame: clamp(3px,.49vw,7px);
+  width: min(100%, 1120px);
+  margin: clamp(34px,4vw,60px) auto 0;
+  container-type: inline-size;
+}
+.laptops .pair {
+  position: relative;
+  aspect-ratio: 3.64;
+  padding:0 2.8%;
+  display: flex;
+  justify-content: space-between;
+  isolation: isolate;
+}
+.laptops .display {
+  position: relative;
+  width: 46%;
+  border-radius: 1.6cqw 1.6cqw .38cqw .38cqw;
+  padding:var(--frame) var(--frame) calc(var(--frame) * 1.55);
+  background: linear-gradient(135deg,#27292d,#080a10 40%,#1f2128);
+  box-shadow: inset 0 2px 3px #ffffff42, 0 0 0 1px #727880,0 0 0 2px #c6cbd0;
+}
+.laptops .display:after {
+  content: "";
+  position: absolute;
+  left: 43%;
+  top: calc(var(--frame) - 1px);
+  width: 14%;
+  height: 3.1%;
+  border-radius: 0 0 6px 6px;
+  background: radial-gradient(circle at center, #314567 0 3%, #0c0e12 5%);
+}
+.laptops .landscape {
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(#8fc7e8,#e6f4ff);
+  display:block;
+  width:100%;
+  height:100%;
+  border-radius: calc(1.6cqw - var(--frame)) calc(1.6cqw - var(--frame)) 0 0;
+}
+.laptops[data-story="pet"] .landscape {background:linear-gradient(#827caf,#ffd5bd)}
+.laptops[data-story="ritual"] .landscape {background:linear-gradient(#15284a,#7491c4)}
+/* Each chapter has a diptych. A little overscan keeps the seam out of view. */
+.laptops .landscape img {
+  display:block;
+  position:absolute;
+  width:100%;
+  height:208%;
+  top:-2%;
+  object-fit:fill;
+}
+.laptops .display:nth-child(2) .landscape img { top:-106% }
+.laptops .landscape:after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,#0f22491c,transparent 30%,transparent 60%,#c7e0fa52 96%,#afd1f059);
+}
+.laptops[data-story="ritual"] .landscape:after {
+  background:linear-gradient(180deg,#07112d33,transparent 45%,#1021445c);
+}
+.laptops .flight {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
+.laptops .people {
+  display:flex;
+  justify-content: space-between;
+  margin-top: clamp(22px,4cqw,48px);
+}
+.laptops .person {
+  width:46%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(7px,1vw,14px);
+  font-size:clamp(18px,2vw,26px);
+  font-weight:630;
+  letter-spacing:-.04em;
+}
+.laptops .person img {
+  width:clamp(42px,5vw,65px);
+  border-radius:50%;
+  aspect-ratio:1;
+  object-fit:cover;
+  box-shadow:0 0 0 2px #ffffff95,0 3px 8px #112c551a;
+}
+.laptops .wish {
+  position:absolute;
+  top:16%;
+  left:24%;
+  width:max-content;
+  max-width:39%;
+  text-wrap:balance;
+  opacity:0;
+  pointer-events:none;
+  color:#182f4b;
+  background:white;
+  padding:.62em 1em;
+  font-weight:620;
+  line-height:1.15;
+  letter-spacing:-.025em;
+  font-size:clamp(13px,1.9cqw,21px);
+  box-shadow:0 6px 18px #213c6624;
+  border-radius:1.2em 1.2em 1.2em .25em;
+  transform-origin:30% 100%;
+}
+.laptops .wish b { color:#cd2337; }
+@container (max-width:680px) {
+  .laptops .pair { aspect-ratio:3.25 }
+  .laptops .display {border-radius:2cqw 2cqw .38cqw .38cqw}
+  .laptops .wish { left:24%; max-width:40%; top:11%; padding:.55em .65em }
+}
+
+.hinge{
+  position:absolute;bottom:-1.6cqw;height:1.7cqw;left:-6%;width:112%;
+  background:linear-gradient(to bottom,#eef1f4 0%,#adb5c2 18%,#ccd1d9 39%,#838992 85%,#5f636c);
+  border-radius:.18cqw .18cqw 2cqw 2cqw / .18cqw .18cqw 1.2cqw 1.2cqw;
+  box-shadow:0 .7cqw 1.3cqw -.55cqw #10234060;
+}
+.hinge:before,.hinge:after{content:'';position:absolute;inset:0;border-radius:inherit}
+.hinge:before{background:linear-gradient(90deg,#697280,#f5f8fe 1.2%,#9da4ac 2%,transparent 4%,transparent 96%,#9da4ac 98%,#f5f8fe 98.8%,#697280)}
+.hinge:after{inset:0 42% 60%;border-radius:0 0 .6cqw .6cqw;background:linear-gradient(90deg,#787d83,#c9cdd5 10%,#b1b8c2 88%,#747b84)}
+#evening{background:radial-gradient(ellipse at 50% 95%,#563949 0%,#1b2647 50%,#0a142d 92%);color:white;max-width:none;padding-inline:5%}
+#evening p{color:#dfe9ff}
+#evening em{color:#ffcf97}
+#evening .preview{color:#ffd9ac;background:#ffca881b}
+#evening .hinge{box-shadow:0 .6cqw 1cqw -.5cqw #030919a8}
+.laptops .wish{z-index:2}
+@container(max-width:520px){
+ .laptops .wish{font-size:clamp(10px,3cqw,14px)}
+ .laptops .person img{width:34px}
+ .laptops .person{font-size:16px}
+}
+
+/* Maya's warm aluminium and Leo's midnight finish follow them across scenes. */
+.laptops .display:first-child {
+  box-shadow:inset 0 2px 3px #fff3,0 0 0 1px #b19d8a,0 0 0 2px #f0dfc8;
+}
+.display:first-child .hinge {
+  background:linear-gradient(#fff6e8,#dfcbb5 19%,#f2dfc8 40%,#ba9e83 85%,#907560);
+}
+.display:first-child .hinge:after {
+  background:linear-gradient(90deg,#987d6c,#ecd7bd 15%,#d1b598 85%,#896f61);
+}
+.laptops .display:nth-child(2) {
+  box-shadow:inset 0 2px 3px #fff3,0 0 0 1px #354158,0 0 0 2px #8493a7;
+}
+.display:nth-child(2) .hinge {
+  background:linear-gradient(#a7b5ca,#546078 19%,#64718a 40%,#303b50 85%,#162236);
+}
+.display:nth-child(2) .hinge:after {
+  background:linear-gradient(90deg,#152237,#48556b 15%,#444e60 85%,#1d283c);
+}
+#evening .display { outline:1px solid #fff9; outline-offset:1px }
+
+/* In the snowball exchange Maya is on a PC with a flush camera bezel. */
+#duet .display:first-child { border-radius:.72cqw .72cqw .2cqw .2cqw }
+#duet .display:first-child .landscape { border-radius:.2cqw .2cqw 0 0 }
+#duet .display:first-child:after {
+  top:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:var(--frame);
+  height:var(--frame);
+  border-radius:50%;
+  background:radial-gradient(circle,#7791ad 10%,#29344a 35%,#06090e 55%);
+}
+#duet .display:first-child .hinge {
+  border-radius:0 0 .4cqw .4cqw;
+  clip-path:polygon(0 0,100% 0,99.5% 56%,96% 100%,4% 100%,.5% 56%);
+}
+#duet .display:first-child .hinge:after { content:none }
+@container (max-width:340px) {
+  #duet .wish { padding:.34em .5em }
+}
+#duet .person span { text-align:left; line-height:1.15 }
+#duet .person small {
+  display:block;
+  margin-top:.15em;
+  color:#465c75;
+  font-size:clamp(12px,1.42cqw,16px);
+  font-weight:500;
+  letter-spacing:0;
+}
+
+.laptops .wish.right {
+  left:76%;
+  border-radius:1.2em 1.2em .25em 1.2em;
+  transform-origin:70% 100%;
+}
+
+.laptops .maya-reply {
+  top:62%;
+  left:24%;
+  color:white;
+  background:#b32240;
+  border-radius:1.2em 1.2em .25em 1.2em;
+  transform-origin:center;
+}
+.note-pointer {
+  position:absolute;
+  z-index:3;
+  top:66%;
+  left:35%;
+  font-size:clamp(10px,1.42cqw,16px);
+  color:#bd2741;
+  transform-origin:top left;
+  pointer-events:none;
+}
+.note-pointer svg { display:block; width:1.7em; fill:currentColor; stroke:white; stroke-width:2.5 }
+.note-pointer span {
+  position:absolute;
+  right:90%;
+  top:65%;
+  color:white;
+  background:#bd2741;
+  border-radius:1em;
+  font:600 1em/1.5 system-ui;
+  padding-inline:.65em;
+}

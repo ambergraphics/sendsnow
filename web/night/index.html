@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071528">
+  <title>SendSnow — Send a little winter</title>
+  <meta name="description" content="A little snow for your Mac.">
+  <link rel="icon" href="../mark.png">
+  <link rel="preload" href="../aurora.webp" as="image">
+  <link rel="stylesheet" href="../fonts.css">
+  <link rel="stylesheet" href="night.css">
+  <script defer src="night.js"></script>
+  <script defer src="../switch.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="flake" viewBox="0 0 24 24"><path d="M12 1v22M9 3l3 3 3-3M9 21l3-3 3 3M2.47 6.5l19.06 11M2.7 10.1 6.8 9 5.7 4.9m15.6 9L17.2 15l1.1 4.1M2.47 17.5l19.06-11M2.7 13.9 6.8 15l-1.1 4.1m15.6-9L17.2 9l1.1-4.1"/></symbol>
+  </svg>
+  <div class="scene">
+    <canvas aria-hidden="true"></canvas>
+    <header>
+      <a class="brand" href="./"><img src="../mark.png" alt="">SendSnow</a>
+      <nav aria-label="Menu">
+        <button id="about" aria-haspopup="dialog">How to play</button>
+        <button id="snow" aria-label="Snowfall" aria-pressed="true" title="Pause snow" hidden><svg aria-hidden="true"><use href="#flake"/></svg></button>
+      </nav>
+    </header>
+    <main>
+      <h1>Send a little<br><em>winter.</em></h1>
+      <p>Turn your Mac into a snow day. Build a snowman or start a snowball fight.</p>
+      <a class="cta" href="../SendSnow.dmg" download>Download for Mac <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </main>
+  </div>
+  <dialog aria-labelledby="instructions">
+    <form method="dialog"><button aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+    <svg class="preview" viewBox="0 0 320 120" aria-hidden="true">
+      <defs>
+        <g id="screen">
+          <rect y="27" width="130" height="86" rx="9" fill="#204364" stroke="#aadce3"/>
+          <path d="M0 46H130" stroke="#aadce3"/>
+          <path d="M10 37h.1m6 0h.1m6 0h.1" stroke="#aadce3" stroke-width="3"/>
+          <path d="M1 90Q25 84 51 98T129 93V104Q129 112 121 112H9Q1 112 1 104Z" fill="#c2dbf3"/>
+          <path d="M1 101Q20 106 64 92T129 81V104Q129 112 121 112H9Q1 112 1 104Z" fill="white"/>
+        </g>
+      </defs>
+      <use href="#screen" x="2"/><use href="#screen" transform="translate(318) scale(-1 1)"/>
+      <path d="M52 82Q160 -62 268 82" stroke="#afffea" stroke-dasharray="3 6" stroke-width="2"/>
+      <circle class="ball" cx="52" cy="82" r="13" fill="#fff"/>
+    </svg>
+    <h2 id="instructions">How to play</h2>
+    <p>In this preview, snow falls on your own Mac. Playing across two Macs is in development.</p>
+    <ol>
+      <li>Drag the snowball through the snow to make it bigger.</li>
+      <li>Flick and release to throw.</li>
+      <li>Try knocking down a snowman.</li>
+    </ol>
+    <a class="cta" href="../SendSnow.dmg" download>Download for Mac <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </dialog>
+</body>
+</html>

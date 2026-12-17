@@ -1,0 +1,21 @@
+/* A single clipped overlay, below navigation and above the painted scenes. */
+.site-snow {
+  position:fixed;
+  inset:0;
+  z-index:5;
+  overflow:hidden;
+  pointer-events:none;
+  user-select:none;
+  contain:strict;
+}
+.site-snow > i {
+  position:absolute;
+  top:0;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,white 35%,#e0f1ff 82%);
+  box-shadow:0 1px 3px #497caa59,0 0 0 .45px #73a4cd3b;
+}
+.site-snow > svg {
+  position:absolute;
+  top:0;
+}

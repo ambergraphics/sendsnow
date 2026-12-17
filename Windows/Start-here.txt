@@ -1,0 +1,51 @@
+SendSnow for Windows
+Private preview 0.2.0
+
+Extract the ZIP, then open SendSnow.exe. Everything you need is included.
+This build has no publisher signature. Only use a copy you trust.
+If SendSnow is already running, choose Quit SendSnow from its tray menu
+before opening this version. Your profile and friends carry over.
+
+A snowball in two minutes
+
+1. Open Friends on both devices, enter your display names and wait
+   until both show Online. SendSnow connects automatically.
+2. On the Mac, open Add a friend, then click Copy next to the six-digit
+   code. Keep that screen open and share the code privately.
+3. On the PC, paste it into Friend’s code and click Send invite.
+   On the Mac, check the name and click Accept. Codes expire after
+   five minutes. Click New code if you need more time.
+4. Open Snow mail, pick your friend, add an optional note and click
+   Send snowball. You can also press Ctrl+Enter on Windows.
+5. Check Inbox and use Reply to send one back. Delivered means the
+   other app received it. Queued means the test relay accepted it.
+
+The apps can be on different networks. Your friends stay saved.
+Use Go offline in Friends or the tray to take a break. When you
+choose Go online, waiting snowballs appear under Inbox as Missed.
+Update both apps to test this. The relay holds pending mail temporarily.
+Closing the window keeps SendSnow in the Windows notification area.
+Click its icon once for the quick menu. If Windows has hidden the icon,
+open the hidden icons flyout first. Right-click for the Windows menu,
+including Quit SendSnow. In the main window, open Quick menu or press
+Ctrl+Shift+M. From the keyboard, Win+B focuses the notification area.
+Focus the SendSnow icon and press Enter or Space. Escape closes the menu.
+
+Open Snowfall to preview or start the snow, or Settings to change
+desktop and motion preferences. Pause and resume snow in either
+Snowfall or the quick menu. Go offline changes the network connection.
+Desktop snowfall starts off on a new profile. Incoming live snowballs
+can appear independently.
+
+Open Maple and turn on Show Maple on desktop, then show the Windows
+desktop with Win+D. Maple appears on your primary display. Click her
+for Feed, Pet or Play, or drag her to move her. You can also use those
+actions in the Maple room. Your Maple stays on this PC.
+
+If an invite gets lost, send it again when both of you are online.
+Both clocks must be accurate. If Online never appears, check whether
+your network permits secure WebSockets to broker.emqx.io on port 8084.
+
+This is a live preview. Encrypted messages travel through a public test
+relay. Only share your code privately and accept people you recognize.
+Your received notes, name, keys, friends and settings stay on this PC.

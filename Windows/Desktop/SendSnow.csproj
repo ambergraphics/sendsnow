@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RootNamespace>SendSnow.Desktop</RootNamespace>
+    <Version>0.2.0</Version>
+    <Product>SendSnow</Product>
+    <Description>Snowballs and little notes between desktops</Description>
+    <UseWPF>true</UseWPF>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets/SendSnow.ico</ApplicationIcon>
+    <DebugType>embedded</DebugType>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile Condition="'$(PublishSingleFile)' == 'true'">true</EnableCompressionInSingleFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- WPF owns startup and per-monitor DPI. Forms supplies the tray and Screen API. -->
+    <FrameworkReference Include="Microsoft.WindowsDesktop.App.WindowsForms" />
+    <ProjectReference Include="../Core/SendSnow.Core.csproj" />
+    <Resource Include="Assets/SendSnow.png;Assets/SendSnow.ico"/>
+    <Resource Include="../../Assets/Studio/*.png" Link="Assets/Studio/%(Filename)%(Extension)" />
+    <Resource Include="../../Assets/Navigation/*.png" Link="Assets/Navigation/%(Filename)%(Extension)" />
+    <Resource Include="../../Assets/Pets/Maple.png;../../Assets/Pets/MapleBowl.png;../../Assets/Pets/MapleCrouch.png;../../Assets/Pets/MapleHeart.png;../../Assets/Pets/MapleSleep.png;../../Assets/Pets/MapleYarn.png;../../Assets/Pets/MapleLeap.png"
+              Link="Assets/Pets/%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

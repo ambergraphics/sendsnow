@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SendSnow · A snowball for someone you miss</title>
+<meta name="description" content="Turn your Mac into a snow day. Build a snowman on your windows.">
+<link rel="icon" href="mark.png">
+<link rel="preload" href="valley.webp" as="image">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="valley.css">
+<script defer src="valley.js"></script>
+<script defer src="switch.js"></script>
+</head>
+<body>
+<main>
+<section class="hero" id="home">
+<header>
+<a class="brand" href="#home"><img src="mark.png" alt="">SendSnow</a>
+<nav><a href="#about">How it works</a>
+<button id="weather" aria-pressed="true" aria-label="Snowfall" title="Toggle snowfall">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"><path id="ray" d="M12 12V2m-3 2 3 3 3-3"/><use href="#ray" transform="rotate(60 12 12)"/><use href="#ray" transform="rotate(120 12 12)"/><use href="#ray" transform="rotate(180 12 12)"/><use href="#ray" transform="rotate(240 12 12)"/><use href="#ray" transform="rotate(300 12 12)"/></svg>
+</button></nav>
+</header>
+<div class="intro">
+<h1>A snowball for<br>someone you <em>miss.</em></h1>
+<p>Turn your Mac into a snow day for two.</p>
+<button class="pill" id="throw">Throw a snowball <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 17Q9 2 21 9m-4-6 4 6-7 2"/></svg></button>
+</div>
+<canvas aria-hidden="true"></canvas>
+<span role="status"></span>
+</section>
+<section id="about">
+<div>
+<h2>From your screen<br>to <em>theirs.</em></h2>
+<p>Snow gathers on your Mac’s windows. Drag a little pile into a ball, then flick to let it fly.</p>
+<p>Playing across two Macs is still in the works.</p>
+<a class="pill" href="SendSnow.dmg" download>Download for Mac ↓</a>
+</div>
+<a class="picture" href="index.html#how" aria-label="Preview Snow Together"><img loading="lazy" src="mitten.webp" alt="A red mitten tossing a heart-stamped snowball"></a>
+</section>
+</main>
+<footer><a href="#home">SendSnow ↑</a><a href="SendSnow.dmg" download>Download for Mac ↓</a></footer>
+</body></html>

@@ -1,0 +1,13 @@
+/* Each drift follows its own tile. Let the falling fragments cross the grid. */
+.logos { isolation:isolate; overflow-x:clip; overflow-clip-margin:72px }
+.logos button { overflow:visible }
+.logos .drift {
+  position:absolute;
+  pointer-events:none;
+  left:-72px;
+  top:-68px;
+  width:calc(100% + 144px);
+  height:calc(100% + 122px);
+  z-index:1;
+}
+.logos .drift.falling { z-index:2 }
