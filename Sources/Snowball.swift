@@ -140,7 +140,7 @@ final class Snowball {
     let center = body.position
     let parked = storedBalls.filter { ball in
       guard ball.phase == .parked, ball.gatheredSnowArea > 0, let roof = ball.supportBank,
-            roof.id != 0, roof.id != UInt32.max, scene.banks.contains(where: { $0 === roof })
+            roof.id != UInt32.max, scene.banks.contains(where: { $0 === roof })
       else { return false }
       return WinterExtras.canLowerBall(at: center, radius: radius, onto: ball.body.position, radius: ball.radius)
     }.min { abs($0.body.position.x - center.x) < abs($1.body.position.x - center.x) }

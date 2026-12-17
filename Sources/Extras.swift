@@ -190,7 +190,7 @@ final class WinterExtras {
                        canStart: Bool, allowSideContact: Bool, in scene: Snow) -> Bool {
     let nearby = figures.filter { figure in
       guard !figure.node.isHidden, !figure.falling, figure.radii.count < 3,
-            figure.anchor != 0, figure.anchor != UInt32.max,
+            figure.anchor != UInt32.max,
             let topRadius = figure.radii.last, support(for: figure, in: scene) != nil else { return false }
       let center = CGPoint(x: figure.node.position.x, y: figure.node.position.y
         + figure.radii.dropLast().reduce(0, +) * 1.64 + topRadius * 0.86)
@@ -202,7 +202,7 @@ final class WinterExtras {
       return true
     }
     guard canStart, let roof = scene.banks.filter({
-      $0.id != 0 && $0.id != UInt32.max && $0.edge.minX <= point.x && point.x <= $0.edge.maxX
+      $0.id != UInt32.max && $0.edge.minX <= point.x && point.x <= $0.edge.maxX
         && abs(point.y - radius - $0.edge.minY - $0.surfaceHeight($0.index(point.x))) < 14
     }).max(by: { $0.edge.minY < $1.edge.minY }) else { return false }
     let y = roof.edge.minY + roof.surfaceHeight(roof.index(point.x)) * 0.7
@@ -278,7 +278,7 @@ final class WinterExtras {
   func takeTopTier(at point: CGPoint) -> (center: CGPoint, radius: CGFloat, area: CGFloat)? {
     guard detachedTier == nil else { return nil }
     for figure in figures.reversed() where !figure.node.isHidden && !figure.falling
-      && figure.radii.count >= 2 && figure.anchor != 0 && figure.anchor != UInt32.max {
+      && figure.radii.count >= 2 && figure.anchor != UInt32.max {
       let radius = figure.radii.last!
       let center = CGPoint(x: figure.node.position.x, y: figure.node.position.y
         + figure.radii.dropLast().reduce(0, +) * 1.64 + radius * 0.86)
